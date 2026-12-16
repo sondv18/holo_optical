@@ -1,0 +1,63 @@
+HOLO Optical - HƯỚNG DẪN NHANH
+============================
+
+1. KHỞI ĐỘNG
+   - Bấm biểu tượng "HOLO Optical" trên màn hình. Cửa sổ bán hàng tự mở.
+   - Biểu tượng nhỏ ở khay hệ thống (góc phải thanh tác vụ): bấm đúp để mở lại
+     màn hình bán hàng; chuột phải để Sao lưu ngay / Mở thư mục dữ liệu / Thoát.
+   - Muốn dùng Chrome thay cửa sổ bán hàng: chuột phải biểu tượng khay > Mở bằng
+     trình duyệt (hoặc Sao chép địa chỉ rồi dán vào trình duyệt). Chỉ mở được trên
+     chính máy này; máy khác/điện thoại muốn vào thì dùng bản cài máy chủ (VPS).
+   - Lần đầu: nhập tên cửa hàng, tạo tài khoản chủ cửa hàng (mật khẩu + mã PIN).
+
+2. BÁN HÀNG
+   - Mở ca: nhập tiền mặt đầu ca (bắt buộc trước khi bán).
+   - Quét mã vạch hoặc gõ tên hàng (không cần dấu). Enter để thêm.
+   - Bán số lẻ (1,5 kg; 2,5 m): sửa ô số lượng rồi Enter.
+   - Phím tắt:  F1 về màn bán hàng   F2 đơn mới      F3 tìm hàng
+                F4 chọn khách        F8 giảm giá đơn F9 thanh toán
+                F10 in lại đơn trước Ctrl+Tab chuyển đơn
+                ↑↓ chọn dòng, + / - đổi số lượng, Delete xóa dòng
+   - Thanh toán: tiền mặt (tự tính tiền thừa), chuyển khoản (hiện mã VietQR),
+     thẻ, kết hợp, hoặc ghi nợ cho khách đã chọn.
+   - Giảm giá / sửa giá / ghi nợ vượt hạn mức / hủy đơn: nếu vượt quyền,
+     quản lý nhập PIN để duyệt.
+
+3. KẾT CA
+   - Menu "Ca làm việc" > Kết ca > nhập tiền mặt đếm thực tế. Lệch thì ghi chú.
+   - Phiếu kết ca được in, dữ liệu tự động sao lưu.
+
+4. ĐO MẮT & ĐƠN KÍNH
+   - "Hồ sơ khách & đo mắt": chọn khách > Ghi kết quả đo (SPH, CYL, AXIS, ADD từng
+     mắt, PD, thị lực, người đo). Sai thì Đính chính (ghi lý do), bản cũ vẫn giữ.
+   - PHẦN MỀM KHÔNG THAY CHẨN ĐOÁN Y KHOA: chỉ ghi thông số do người có chuyên môn đo.
+   - "Đơn kính & gia công" > Lập đơn kính: chọn khách, lần đo, gọng, tròng có sẵn
+     (chỉ hiện tròng đúng độ) hoặc Đặt nhà cung cấp, hẹn lấy > Lưu báo giá.
+   - Chốt đơn, thu cọc (cọc thấp hơn mức tối thiểu cần quản lý duyệt PIN).
+     Chờ tròng > Đang lắp > Kiểm tra (người khác thợ lắp) > Chờ lấy > Giao kính, thu đủ.
+   - "Đặt tròng NCC": bấm Nhận tròng khi nhà cung cấp giao.
+   - "Nhắc khám lại": gọi khách đến hạn, ghi kết quả gọi.
+
+5. HÀNG HÓA & KHO
+   - Hàng hóa: chọn loại (gọng, tròng, kính áp tròng, nước ngâm…), thương hiệu,
+     chiết suất, lớp phủ, độ SPH/CYL cho tròng có sẵn, số tháng bảo hành.
+   - Kính áp tròng, nước ngâm: bật "Quản lý theo lô & hạn dùng"; nhập hàng ghi
+     SỐ LÔ và HẠN DÙNG; máy tự bán lô hạn gần trước, không bán lô hết hạn.
+   - "Trả NCC & hủy hàng": phiếu trả nhà cung cấp hoặc biên bản hủy hàng.
+   - Kiểm kê: tạo phiếu, nhập số đếm (hàng theo lô đếm từng lô), Chốt kiểm kê.
+   - In tem mã vạch: chọn hàng > In; tem mở trong trình duyệt để chọn máy in tem.
+
+6. SAO LƯU - RẤT QUAN TRỌNG
+   - Phần mềm tự sao lưu mỗi ngày, khi kết ca và khi thoát.
+   - Hãy vào "Sao lưu & khôi phục" đặt THƯ MỤC SAO LƯU NGOÀI (USB, ổ khác hoặc
+     thư mục OneDrive/Google Drive) để không mất dữ liệu khi hỏng ổ cứng.
+   - Dữ liệu nằm tại: %LOCALAPPDATA%\OpticalHoloAI\data
+
+7. MÁY IN
+   - In hóa đơn im lặng dùng MÁY IN MẶC ĐỊNH của Windows: hãy đặt máy in hóa đơn
+     (58/80mm) làm mặc định. Chọn khổ giấy trong Cài đặt.
+
+8. GIẤY PHÉP
+   Phần mềm tự do theo GNU GPL v3 hoặc mới hơn (xem LICENSE.txt).
+   Không có bảo hành. Hóa đơn in ra là phiếu bán hàng nội bộ,
+   không phải hóa đơn điện tử theo quy định thuế.
