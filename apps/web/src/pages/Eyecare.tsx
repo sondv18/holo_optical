@@ -7,7 +7,7 @@ import { useNavigate, useSearchParams } from 'react-router';
 import { Eye, Glasses, Plus, Search, UserPlus } from 'lucide-react';
 import { formatPd, GLASSES_STATUS_LABEL, parsePd, parsePower, type GlassesStatus } from '@optical/shared';
 import { api, errMsg, newIdemKey } from '../lib/api.ts';
-import { d, dt, money } from '../lib/format.ts';
+import { d, dIso, dt, money } from '../lib/format.ts';
 import { pw, STATUS_COLOR } from '../lib/optical.ts';
 import { toast, useApp } from '../lib/store.ts';
 import { t } from '../lib/i18n.ts';
@@ -40,7 +40,7 @@ export default function Eyecare() {
         }
       />
       <div className="grid gap-4 lg:grid-cols-[320px_1fr]">
-        <div>
+        <div className={`min-w-0 ${selected ? 'hidden lg:block' : ''}`}>
           <div className="relative mb-2">
             <Search size={16} className="absolute left-2.5 top-2.5 text-slate-400" />
             <Input className="pl-8" placeholder={t('Tên, số điện thoại, mã khách…')} value={q} onChange={(e) => setQ(e.target.value)} />
@@ -55,7 +55,13 @@ export default function Eyecare() {
             {list.data && !list.data.items.length && <div className="p-6 text-center text-sm text-slate-400">{t('Không tìm thấy khách')}</div>}
           </div>
         </div>
-        <div>{selected ? <Profile id={selected} /> : <Alert>{t('Chọn một khách bên trái để xem hồ sơ, lịch sử đo mắt và đơn kính.')}</Alert>}</div>
+        <div className="min-w-0">
+          {selected && (
+            <button type="button" onClick={() => setParams({})} className="mb-2 text-sm font-medium text-brand-700 lg:hidden">
+              ← {t('Danh sách khách')}
+            </button>
+          )}
+          {selected ? <Profile id={selected} /> : <Alert>{t('Chọn một khách bên trái để xem hồ sơ, lịch sử đo mắt và đơn kính.')}</Alert>}</div>
       </div>
       {adding && <CustomerForm onClose={() => setAdding(false)} onSaved={(id) => pick(id)} />}
     </div>
@@ -204,7 +210,7 @@ function Profile({ id }: { id: string }) {
         {latest ? (
           <div>
             <div className="mb-1 text-xs text-slate-500">
-              {t('Lần đo gần nhất {no} · {at} · người đo {who}', { no: latest.examNo, at: d(latest.examAt), who: latest.examinerName })} · {t('Hẹn khám lại {d}', { d: latest.recheckDate ?? '—' })}
+              {t('Lần đo gần nhất {no} · {at} · người đo {who}', { no: latest.examNo, at: d(latest.examAt), who: latest.examinerName })} · {t('Hẹn khám lại {d}', { d: dIso(latest.recheckDate) })}
             </div>
             <RxTable od={latest.od} os={latest.os} pdX10={latest.pdX10} />
           </div>

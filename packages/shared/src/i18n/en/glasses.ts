@@ -350,4 +350,5 @@ export default {
   'Dòng {n}: tròng đặt hàng cần chiết suất': 'Line {n}: an ordered lens needs an index',
   'Dòng {n}: kết quả đo không có thông số mắt phải': 'Line {n}: the eye test has no right-eye measurements',
   'Dòng {n}: kết quả đo không có thông số mắt trái': 'Line {n}: the eye test has no left-eye measurements',
+  'Danh sách khách': 'Customer list',
 } as Record<string, string>;

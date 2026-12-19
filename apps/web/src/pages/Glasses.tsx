@@ -7,7 +7,7 @@ import { useNavigate, useParams, useSearchParams } from 'react-router';
 import { Download, Plus, Printer, Search, Trash2 } from 'lucide-react';
 import { GLASSES_STATUS_LABEL, minDeposit, type GlassesStatus, type ProductDto } from '@optical/shared';
 import { api, download, errMsg, newIdemKey } from '../lib/api.ts';
-import { d, dt, money, methodLabel, todayIso } from '../lib/format.ts';
+import { d, dIso, dt, money, methodLabel, todayIso } from '../lib/format.ts';
 import { ACTION_LABEL, EYE_LABEL, PAY_KIND_LABEL, productSpec, pw, STATUS_COLOR } from '../lib/optical.ts';
 import { printUrl } from '../lib/print.ts';
 import { toast, useApp } from '../lib/store.ts';
@@ -45,7 +45,7 @@ export default function Glasses() {
           </>
         }
       />
-      <div className="mb-3 grid gap-3 sm:grid-cols-5">
+      <div className="mb-3 grid grid-cols-2 gap-3 sm:grid-cols-5">
         <Stat label={t('Chờ tròng')} value={c.waiting_lens ?? 0} sub={t('{n} phiếu đặt tròng chưa nhận', { n: sum.data?.lensWaiting ?? 0 })} />
         <Stat label={t('Đang lắp')} value={c.fitting ?? 0} />
         <Stat label={t('Kiểm tra')} value={c.checking ?? 0} />
@@ -108,8 +108,8 @@ export default function Glasses() {
           },
           { key: 'due', header: t('Hẹn lấy'), render: (r: any) => (r.dueAt ? dt(r.dueAt) : '—') },
           { key: 'tech', header: t('Thợ lắp'), render: (r: any) => r.technicianName ?? '—' },
-          { key: 'tot', header: t('Tổng'), align: 'right', render: (r: any) => money(r.totalMinor) },
-          { key: 'rem', header: t('Còn lại'), align: 'right', render: (r: any) => (r.remainMinor ? <b>{money(r.remainMinor)}</b> : '—') },
+          { key: 'tot', header: t('Tổng'), align: 'right', render: (r: any) => <span className="whitespace-nowrap">{money(r.totalMinor)}</span> },
+          { key: 'rem', header: t('Còn lại'), align: 'right', render: (r: any) => (r.remainMinor ? <b className="whitespace-nowrap">{money(r.remainMinor)}</b> : '—') },
         ]}
       />
     </div>
@@ -572,8 +572,8 @@ export function GlassesDetail() {
               {t('Thợ lắp')}: {o.technicianName ?? '—'}
               {o.fittedByName ? ` · ${t('người lắp')} ${o.fittedByName}` : ''}
             </div>
-            {o.frameWarrantyUntil && <div>{t('Bảo hành gọng đến {d}', { d: o.frameWarrantyUntil })}</div>}
-            {o.lensWarrantyUntil && <div>{t('Bảo hành tròng đến {d}', { d: o.lensWarrantyUntil })}</div>}
+            {o.frameWarrantyUntil && <div>{t('Bảo hành gọng đến {d}', { d: dIso(o.frameWarrantyUntil) })}</div>}
+            {o.lensWarrantyUntil && <div>{t('Bảo hành tròng đến {d}', { d: dIso(o.lensWarrantyUntil) })}</div>}
             {o.cancelReason && <div className="text-red-600">{t('Lý do hủy: {r}', { r: o.cancelReason })}</div>}
           </div>
         </Card>
@@ -847,7 +847,7 @@ function ActionDialog({ act, order: o, onClose, onDone }: { act: Exclude<Act, nu
         {act === 'warranty' && (
           <>
             <div className="text-sm">
-              {t('Bảo hành gọng đến {d}', { d: o.frameWarrantyUntil ?? '—' })} · {t('Bảo hành tròng đến {d}', { d: o.lensWarrantyUntil ?? '—' })}
+              {t('Bảo hành gọng đến {d}', { d: dIso(o.frameWarrantyUntil) })} · {t('Bảo hành tròng đến {d}', { d: dIso(o.lensWarrantyUntil) })}
             </div>
             <div className="grid grid-cols-2 gap-3">
               <Field label={t('Bộ phận')}>
@@ -1040,7 +1040,7 @@ export function Rechecks() {
           },
           { key: 'p', header: t('Điện thoại'), render: (r: any) => r.phone ?? '—' },
           { key: 'e', header: t('Lần đo'), render: (r: any) => `${r.examNo} · ${d(r.examAt)}` },
-          { key: 'r', header: t('Hẹn khám lại'), render: (r: any) => <Badge color={r.overdue ? 'red' : 'amber'}>{r.recheckDate}</Badge> },
+          { key: 'r', header: t('Hẹn khám lại'), render: (r: any) => <Badge color={r.overdue ? 'red' : 'amber'}>{dIso(r.recheckDate)}</Badge> },
           { key: 'l', header: t('Liên hệ gần nhất'), render: (r: any) => (r.lastResult ? `${t(RECHECK_RESULT_LABEL[r.lastResult] ?? r.lastResult)} · ${dt(r.lastContactAt)}` : '—') },
           {
             key: 'a',

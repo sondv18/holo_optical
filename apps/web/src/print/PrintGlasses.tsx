@@ -4,7 +4,7 @@ import { useParams, useSearchParams } from 'react-router';
 import { useQuery } from '@tanstack/react-query';
 import { GLASSES_STATUS_LABEL } from '@optical/shared';
 import { api } from '../lib/api.ts';
-import { d, dt, money, methodLabel } from '../lib/format.ts';
+import { d, dIso, dt, money, methodLabel } from '../lib/format.ts';
 import { EYE_LABEL, PAY_KIND_LABEL } from '../lib/optical.ts';
 import { t } from '../lib/i18n.ts';
 import { Line, PrintShell } from './PrintShell.tsx';
@@ -95,8 +95,8 @@ export default function PrintGlasses() {
                 {(o.frameWarrantyUntil || o.lensWarrantyUntil) && (
                   <>
                     <hr />
-                    {o.frameWarrantyUntil && <div>{t('Bảo hành gọng đến {d}', { d: o.frameWarrantyUntil })}</div>}
-                    {o.lensWarrantyUntil && <div>{t('Bảo hành tròng đến {d}', { d: o.lensWarrantyUntil })}</div>}
+                    {o.frameWarrantyUntil && <div>{t('Bảo hành gọng đến {d}', { d: dIso(o.frameWarrantyUntil) })}</div>}
+                    {o.lensWarrantyUntil && <div>{t('Bảo hành tròng đến {d}', { d: dIso(o.lensWarrantyUntil) })}</div>}
                   </>
                 )}
                 <hr />

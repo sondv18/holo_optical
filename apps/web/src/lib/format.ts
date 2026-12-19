@@ -14,6 +14,8 @@ export function isoDate(epoch: number): string {
   const p = new Intl.DateTimeFormat('en-CA', { timeZone: tz(), year: 'numeric', month: '2-digit', day: '2-digit' }).format(epoch);
   return p;
 }
+/** 'YYYY-MM-DD' → 'DD/MM/YYYY' để hiển thị. */
+export const dIso = (v: string | null | undefined) => (v ? `${v.slice(8, 10)}/${v.slice(5, 7)}/${v.slice(0, 4)}` : '—');
 export const todayIso = () => isoDate(Date.now());
 export const daysAgoIso = (n: number) => isoDate(Date.now() - n * 86400_000);
 export const monthStartIso = () => todayIso().slice(0, 8) + '01';
