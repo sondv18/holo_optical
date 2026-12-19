@@ -34,7 +34,7 @@ export default function Eyecare() {
       <PageHeader
         title={t('Khách hàng & đo mắt')}
         actions={
-          <Button onClick={() => setAdding(true)}>
+          <Button data-tour="eyecare-add" onClick={() => setAdding(true)}>
             <UserPlus size={16} /> {t('Thêm khách')}
           </Button>
         }
@@ -45,7 +45,7 @@ export default function Eyecare() {
             <Search size={16} className="absolute left-2.5 top-2.5 text-slate-400" />
             <Input className="pl-8" placeholder={t('Tên, số điện thoại, mã khách…')} value={q} onChange={(e) => setQ(e.target.value)} />
           </div>
-          <div className="max-h-[70vh] overflow-auto rounded-xl border border-slate-200 bg-white">
+          <div data-tour="eyecare-list" className="max-h-[70vh] overflow-auto rounded-xl border border-slate-200 bg-white">
             {(list.data?.items ?? []).map((c) => (
               <button key={c.id} onClick={() => pick(c.id)} className={`block w-full border-b border-slate-100 px-3 py-2 text-left text-sm hover:bg-slate-50 ${selected === c.id ? 'bg-brand-50' : ''}`}>
                 <div className="font-medium">{c.name}</div>
@@ -184,7 +184,7 @@ function Profile({ id }: { id: string }) {
   const { customer, exams, orders, contacts } = prof.data;
   const latest = exams.find((e: any) => e.status === 'valid');
   return (
-    <div className="space-y-4">
+    <div data-tour="eyecare-profile" className="space-y-4">
       <Card
         title={
           <span>
@@ -194,7 +194,7 @@ function Profile({ id }: { id: string }) {
         actions={
           <div className="flex gap-2">
             {can('exams.write') && (
-              <Button size="sm" variant="outline" onClick={() => setExamOpen({})}>
+              <Button data-tour="eyecare-exam" size="sm" variant="outline" onClick={() => setExamOpen({})}>
                 <Eye size={16} /> {t('Ghi kết quả đo')}
               </Button>
             )}
@@ -219,6 +219,7 @@ function Profile({ id }: { id: string }) {
         )}
       </Card>
 
+      <div data-tour="eyecare-history">
       <Card title={t('Lịch sử đo mắt')}>
         <div className="space-y-3">
           {exams.map((e: any) => (
@@ -247,6 +248,7 @@ function Profile({ id }: { id: string }) {
           {!exams.length && <div className="text-sm text-slate-400">{t('Chưa có dữ liệu')}</div>}
         </div>
       </Card>
+      </div>
 
       <Card title={t('Đơn kính')}>
         <Table

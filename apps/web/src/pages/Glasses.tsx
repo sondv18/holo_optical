@@ -38,21 +38,21 @@ export default function Glasses() {
               <Download size={16} /> {t('Xuất Excel')}
             </Button>
             {can('glasses.create') && (
-              <Button onClick={() => nav('/glasses/new')}>
+              <Button data-tour="glasses-new" onClick={() => nav('/glasses/new')}>
                 <Plus size={16} /> {t('Lập đơn kính')}
               </Button>
             )}
           </>
         }
       />
-      <div className="mb-3 grid grid-cols-2 gap-3 sm:grid-cols-5">
+      <div data-tour="glasses-stats" className="mb-3 grid grid-cols-2 gap-3 sm:grid-cols-5">
         <Stat label={t('Chờ tròng')} value={c.waiting_lens ?? 0} sub={t('{n} phiếu đặt tròng chưa nhận', { n: sum.data?.lensWaiting ?? 0 })} />
         <Stat label={t('Đang lắp')} value={c.fitting ?? 0} />
         <Stat label={t('Kiểm tra')} value={c.checking ?? 0} />
         <Stat label={t('Chờ lấy')} value={c.ready ?? 0} />
         <Stat label={t('Trễ hẹn')} value={sum.data?.overdue ?? 0} tone={sum.data?.overdue ? 'red' : undefined} />
       </div>
-      <div className="mb-3 flex flex-wrap items-center gap-2">
+      <div data-tour="glasses-filter" className="mb-3 flex flex-wrap items-center gap-2">
         <Tabs
           value={filter}
           onChange={setFilter}
@@ -75,6 +75,7 @@ export default function Glasses() {
         <Checkbox checked={overdue} onChange={setOverdue} label={t('Chỉ đơn trễ hẹn')} />
         {can('glasses.workshop') && <Checkbox checked={mine} onChange={setMine} label={t('Việc của tôi')} />}
       </div>
+      <div data-tour="glasses-list">
       <Table
         rows={list.data ?? []}
         rowKey={(r: any) => r.id}
@@ -112,6 +113,7 @@ export default function Glasses() {
           { key: 'rem', header: t('Còn lại'), align: 'right', render: (r: any) => (r.remainMinor ? <b className="whitespace-nowrap">{money(r.remainMinor)}</b> : '—') },
         ]}
       />
+      </div>
     </div>
   );
 }
@@ -515,7 +517,7 @@ export function GlassesDetail() {
       <PageHeader
         title={`${t('Đơn kính')} ${o.orderNo}`}
         actions={
-          <div className="flex flex-wrap gap-2">
+          <div data-tour="glasses-actions" className="flex flex-wrap gap-2">
             <Button variant="outline" onClick={() => void printUrl(`/print/glasses/${o.id}`)}>
               <Printer size={16} /> {t('In phiếu')}
             </Button>
@@ -635,6 +637,7 @@ export function GlassesDetail() {
         </div>
       </Card>
       <div className="grid gap-4 lg:grid-cols-2">
+        <div data-tour="glasses-progress">
         <Card title={t('Tiến trình')}>
           <ol className="space-y-1 text-sm">
             {o.events.map((e: any, i: number) => (
@@ -649,6 +652,7 @@ export function GlassesDetail() {
             ))}
           </ol>
         </Card>
+        </div>
         <Card title={t('Thu tiền, đặt tròng, bảo hành')}>
           <div className="space-y-2 text-sm">
             {o.payments.map((p: any) => (
@@ -1014,7 +1018,7 @@ export function Rechecks() {
       <PageHeader
         title={t('Nhắc khám lại')}
         actions={
-          <Button variant="outline" onClick={() => void download(`/rechecks?format=xlsx${all ? '&all=1' : ''}`, 'nhac-kham-lai.xlsx')}>
+          <Button data-tour="rechecks-export" variant="outline" onClick={() => void download(`/rechecks?format=xlsx${all ? '&all=1' : ''}`, 'nhac-kham-lai.xlsx')}>
             <Download size={16} /> {t('Xuất Excel')}
           </Button>
         }
@@ -1023,6 +1027,7 @@ export function Rechecks() {
         <span className="text-sm text-slate-600">{t('Khách có hẹn khám lại đến hạn trong {n} ngày tới hoặc đã quá hạn.', { n: list.data?.leadDays ?? 14 })}</span>
         <Checkbox checked={all} onChange={setAll} label={t('Gồm cả khách đã hẹn / từ chối')} />
       </div>
+      <div data-tour="rechecks-list">
       <Table
         rows={list.data?.items ?? []}
         rowKey={(r: any) => r.customerId}
@@ -1061,6 +1066,7 @@ export function Rechecks() {
           },
         ]}
       />
+      </div>
     </div>
   );
 }
