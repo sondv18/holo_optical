@@ -13,6 +13,7 @@ import { printUrl } from '../lib/print.ts';
 import { toast, useApp } from '../lib/store.ts';
 import { t } from '../lib/i18n.ts';
 import { Alert, Badge, Button, Card, Checkbox, Field, Input, Modal, MoneyInput, PageHeader, Select, Stat, Table, Tabs, Textarea } from '../components/ui.tsx';
+import { LocalDateTimeInput } from '../components/TimeInput.tsx';
 import { RxTable } from './Eyecare.tsx';
 
 type Filter = 'open' | GlassesStatus | 'all';
@@ -335,7 +336,7 @@ export function GlassesForm() {
             <Input value={discountReason} onChange={(e) => setDiscountReason(e.target.value)} disabled={!discount} />
           </Field>
           <Field label={t('Hẹn lấy kính')}>
-            <Input type="datetime-local" value={due} min={todayIso() + 'T00:00'} onChange={(e) => setDue(e.target.value)} />
+            <LocalDateTimeInput value={due} min={todayIso()} onChange={setDue} />
           </Field>
           <Field label={t('Ghi chú')}>
             <Input value={note} onChange={(e) => setNote(e.target.value)} />
