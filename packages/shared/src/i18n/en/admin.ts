@@ -149,7 +149,7 @@ const en: Record<string, string> = {
   'Đổi': 'Change',
   'Bật': 'Enable',
   'Khôi phục từ file': 'Restore from file',
-  'Chọn file .phbak (từ USB hoặc máy khác):': 'Choose a .phbak file (from USB or another computer):',
+  'Chọn file sao lưu .opbak (hoặc .phbak của bản 0.1.0), từ USB hoặc máy khác:': 'Choose a .opbak backup file (or a .phbak file from version 0.1.0), from USB or another computer:',
   'File sao lưu': 'Backup file',
   'Dung lượng': 'Size',
   'Khôi phục': 'Restore',

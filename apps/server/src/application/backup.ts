@@ -14,6 +14,11 @@ import { currentShift } from './shifts.ts';
 
 const ENC_MAGIC = Buffer.from('PHBAKENC1');
 const KEEP = 14;
+/** Đuôi file sao lưu của HOLO Optical. Bản 0.1.0 lỡ dùng `.phbak` (sót từ khuôn Pharmacy): vẫn liệt kê, tải về, khôi phục được. */
+export const BACKUP_EXT = '.opbak';
+export const LEGACY_BACKUP_EXTS = ['.phbak'] as const;
+/** Tên file sao lưu hợp lệ (đuôi mới hoặc đuôi cũ). */
+export const isBackupName = (name: string): boolean => /^[\w.-]+\.(opbak|phbak)$/.test(name);
 
 export interface Manifest {
   app: 'optical-holoai';
@@ -128,7 +133,7 @@ export async function createBackup(ctx: AppContext, reason: string, actor: Actor
       let out: Buffer = Buffer.from(zipSync({ 'manifest.json': strToU8(JSON.stringify(manifest, null, 2)), 'optical.db': bytes }, { level: 6 }));
       const enc = encryptWithStoredKey(ctx, out);
       if (enc) out = enc;
-      const name = `OpticalHoloAI_${stamp(ctx, at)}_${reason}.phbak`;
+      const name = `OpticalHoloAI_${stamp(ctx, at)}_${reason}${BACKUP_EXT}`;
       const file = path.join(dir, name);
       fs.writeFileSync(file, out);
       prune(dir);
@@ -166,7 +171,7 @@ export async function createBackup(ctx: AppContext, reason: string, actor: Actor
 function prune(dir: string): void {
   const files = fs
     .readdirSync(dir)
-    .filter((f) => f.startsWith('OpticalHoloAI_') && f.endsWith('.phbak'))
+    .filter((f) => f.startsWith('OpticalHoloAI_') && isBackupName(f))
     .sort()
     .reverse();
   for (const f of files.slice(KEEP)) fs.rmSync(path.join(dir, f), { force: true });
@@ -176,7 +181,7 @@ export function listBackups(ctx: AppContext) {
   const dir = backupDir(ctx);
   return fs
     .readdirSync(dir)
-    .filter((f) => f.endsWith('.phbak'))
+    .filter((f) => isBackupName(f))
     .sort()
     .reverse()
     .map((f) => {
@@ -269,7 +274,7 @@ export async function restoreBackup(ctx: AppContext, actor: Actor, buf: Buffer, 
 }
 
 export function readBackupFile(ctx: AppContext, name: string): Buffer {
-  if (!/^[\w.-]+\.phbak$/.test(name)) throw badRequest('Tên file không hợp lệ');
+  if (!isBackupName(name)) throw badRequest('Tên file không hợp lệ');
   const f = path.join(backupDir(ctx), name);
   if (!fs.existsSync(f)) throw badRequest('Không tìm thấy file sao lưu');
   return fs.readFileSync(f);

@@ -184,7 +184,7 @@ describe('Nghiệm thu', () => {
     env = await makeEnv({ file: true, sample: true });
     admin = await Client.login(env);
     const b = await admin.ok<any>('POST', '/admin/backups');
-    expect(b.file).toMatch(/\.phbak$/);
+    expect(b.file).toMatch(/\.opbak$/);
     const list = await admin.ok<any>('GET', '/admin/backups');
     expect(list.items.length).toBe(1);
     const v = await admin.ok<any>('POST', `/admin/restore/validate?file=${encodeURIComponent(b.file)}`);
@@ -200,6 +200,30 @@ describe('Nghiệm thu', () => {
     for (let i = 200; i < 260; i++) bad[Math.floor(bad.length / 2) + i] ^= 0xff;
     const resBad = await admin.req('POST', '/admin/restore/validate', bad, { 'content-type': 'application/octet-stream' });
     expect(resBad.statusCode).toBe(422);
+  });
+
+  it('T09c: file sao lưu .phbak của bản 0.1.0 vẫn liệt kê, tải về, khôi phục được; đuôi lạ bị từ chối', async () => {
+    await env.close();
+    env = await makeEnv({ file: true, sample: true });
+    admin = await Client.login(env);
+    const b = await admin.ok<any>('POST', '/admin/backups');
+    // giả lập file do bản 0.1.0 tạo: cùng nội dung, đuôi .phbak
+    const legacy = b.file.replace(/\.opbak$/, '.phbak');
+    fs.renameSync(`${env.dir}/backups/${b.file}`, `${env.dir}/backups/${legacy}`);
+    const list = await admin.ok<any>('GET', '/admin/backups');
+    expect(list.items.map((x: any) => x.name)).toContain(legacy);
+    expect((await admin.req('GET', `/admin/backups/${encodeURIComponent(legacy)}/download`)).statusCode).toBe(200);
+    expect((await admin.ok<any>('POST', `/admin/restore/validate?file=${encodeURIComponent(legacy)}`)).manifest.app).toBe('optical-holoai');
+    await admin.ok('POST', '/categories', { name: 'Sau sao lưu cũ', active: true });
+    await admin.ok('POST', `/admin/restore?file=${encodeURIComponent(legacy)}`);
+    expect(env.ctx.db.get<any>("SELECT COUNT(*) AS c FROM categories WHERE name = 'Sau sao lưu cũ'")!.c).toBe(0);
+    // tải lên file .phbak (không qua tên file) vẫn kiểm tra được
+    const up = fs.readFileSync(`${env.dir}/backups/${legacy}`);
+    expect((await admin.req('POST', '/admin/restore/validate', up, { 'content-type': 'application/octet-stream' })).statusCode).toBe(200);
+    // đuôi khác bị từ chối
+    fs.copyFileSync(`${env.dir}/backups/${legacy}`, `${env.dir}/backups/khac.zip`);
+    expect((await admin.post(`/admin/restore/validate?file=khac.zip`)).json().message).toMatch(/Tên file không hợp lệ/);
+    expect((await admin.ok<any>('GET', '/admin/backups')).items.map((x: any) => x.name)).not.toContain('khac.zip');
   });
 
   it('T09b: sao lưu mã hóa cần đúng mật khẩu', async () => {

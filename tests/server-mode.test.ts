@@ -132,6 +132,6 @@ describe('Chế độ máy chủ', () => {
     expect(put.json().backupExternalDir).toBe(ext);
     const b = await app.inject({ method: 'POST', url: '/api/v1/admin/backups', headers: h({ cookie, 'x-csrf-token': csrf }) });
     expect(b.statusCode).toBe(200);
-    expect(fs.readdirSync(ext).some((f) => f.endsWith('.phbak'))).toBe(true);
+    expect(fs.readdirSync(ext).some((f) => f.endsWith('.opbak'))).toBe(true);
   });
 });
