@@ -14,6 +14,7 @@ import { toast, useApp } from '../lib/store.ts';
 import { t } from '../lib/i18n.ts';
 import { Alert, Badge, Button, Card, Checkbox, Field, Input, Modal, MoneyInput, PageHeader, Select, Stat, Table, Tabs, Textarea } from '../components/ui.tsx';
 import { LocalDateTimeInput } from '../components/TimeInput.tsx';
+import { afterGlassesSaved } from '../lib/glassesCache.ts';
 import { RxTable } from './Eyecare.tsx';
 
 type Filter = 'open' | GlassesStatus | 'all';
@@ -234,7 +235,7 @@ export function GlassesForm() {
         note: note.trim() || null,
       };
       const r = id ? await api.put<any>(`/glasses/${id}`, body) : await api.post<any>('/glasses', body);
-      void qc.invalidateQueries({ queryKey: ['glasses'] });
+      afterGlassesSaved(qc, r.id);
       toast(t('Đã lưu báo giá'));
       nav(`/glasses/${r.id}`, { replace: true });
     } catch (e) {
@@ -498,12 +499,7 @@ export function GlassesDetail() {
   const q = useQuery({ queryKey: ['glasses-order', id], queryFn: () => api.get<any>(`/glasses/${id}`) });
   const [act, setAct] = useState<Act>(null);
   const o = q.data;
-  const refresh = (data?: any) => {
-    if (data) qc.setQueryData(['glasses-order', id], data);
-    void qc.invalidateQueries({ queryKey: ['glasses'] });
-    void qc.invalidateQueries({ queryKey: ['glasses-summary'] });
-    void qc.invalidateQueries({ queryKey: ['glasses-order', id] });
-  };
+  const refresh = (data?: any) => afterGlassesSaved(qc, id!, data || undefined);
   const simple = async (path: string, body: unknown = {}) => {
     try {
       refresh(await api.post(`/glasses/${id}/${path}`, body));
