@@ -110,9 +110,12 @@ describe('Registry: lọc theo vai trò / quyền / màn', () => {
   const ids = (v: Viewer) => visibleTours(TOURS, v).map((t) => t.id);
 
   it('nhân viên bán hàng, KTV đo mắt, thợ lắp chỉ thấy tour màn mình được dùng', () => {
-    expect(ids(viewer('cashier')).sort()).toEqual(['eyecare', 'glasses', 'lots', 'rechecks', 'sales', 'welcome'].sort());
-    expect(ids(viewer('optometrist')).sort()).toEqual(['eyecare', 'glasses', 'lots', 'rechecks', 'sales', 'welcome'].sort());
-    expect(ids(viewer('technician')).sort()).toEqual(['eyecare', 'glasses', 'lots', 'rechecks', 'welcome'].sort());
+    expect(ids(viewer('cashier')).sort()).toEqual(['customers', 'eyecare', 'glasses', 'glasses-new', 'lens-orders', 'lots', 'rechecks', 'sales', 'welcome'].sort());
+    expect(ids(viewer('optometrist')).sort()).toEqual(['customers', 'eyecare', 'glasses', 'glasses-new', 'lens-orders', 'lots', 'rechecks', 'sales', 'welcome'].sort());
+    expect(ids(viewer('technician')).sort()).toEqual(['customers', 'eyecare', 'glasses', 'lens-orders', 'lots', 'rechecks', 'welcome'].sort());
+    // thợ lắp không lập đơn, không xem lãi; chỉ chủ / quản lý xem lãi đơn kính
+    expect(ids(viewer('technician'))).not.toContain('glasses-new');
+    expect(ids(viewer('cashier'))).not.toContain('glasses-profit');
   });
   it('quản lý không thấy tour cần quyền cài đặt', () => {
     const m = ids(viewer('manager'));
@@ -143,6 +146,10 @@ describe('Registry: lọc theo vai trò / quyền / màn', () => {
     expect(toursForRoute(TOURS, '/products', viewer('admin')).map((t) => t.id)).toEqual(['products']);
     expect(toursForRoute(TOURS, '/inventory', viewer('manager')).map((t) => t.id)).toEqual(['inventory']);
     expect(toursForRoute(TOURS, '/lots', viewer('cashier')).map((t) => t.id)).toEqual(['lots']);
+    expect(toursForRoute(TOURS, '/glasses/new', viewer('cashier')).map((t) => t.id)).toEqual(['glasses-new', 'glasses']);
+    expect(toursForRoute(TOURS, '/lens-orders', viewer('technician')).map((t) => t.id)).toEqual(['lens-orders']);
+    expect(toursForRoute(TOURS, '/glasses-profit', viewer('manager')).map((t) => t.id)).toEqual(['glasses-profit']);
+    expect(toursForRoute(TOURS, '/customers', viewer('cashier')).map((t) => t.id)).toEqual(['customers']);
   });
   it('hành trình đầy đủ tự hiện lần đầu cho chủ cửa hàng, không cho thu ngân; tắt hướng dẫn => không tự hiện', () => {
     const s = new OnbStorage('pos', 'S', 'U', memKV());
@@ -162,11 +169,11 @@ describe('Hành trình liền mạch qua nhiều màn', () => {
   const tour = (id: string) => TOURS.find((x) => x.id === id)!;
 
   it('thứ tự nghiệp vụ; màn không có quyền bị bỏ qua', () => {
-    expect(ids(viewer('admin'))).toEqual(['welcome', 'store-info', 'products', 'inventory', 'eyecare', 'glasses', 'sales', 'rechecks', 'reports']);
-    expect(ids(viewer('manager'))).toEqual(['welcome', 'products', 'inventory', 'eyecare', 'glasses', 'sales', 'rechecks', 'reports']);
-    expect(ids(viewer('optometrist'))).toEqual(['welcome', 'eyecare', 'glasses', 'sales', 'rechecks']);
-    expect(ids(viewer('cashier'))).toEqual(['welcome', 'eyecare', 'glasses', 'sales', 'rechecks']);
-    expect(ids(viewer('technician'))).toEqual(['welcome', 'eyecare', 'glasses', 'rechecks']);
+    expect(ids(viewer('admin'))).toEqual(['welcome', 'store-info', 'products', 'inventory', 'eyecare', 'glasses-new', 'glasses', 'lens-orders', 'sales', 'customers', 'rechecks', 'glasses-profit', 'reports']);
+    expect(ids(viewer('manager'))).toEqual(['welcome', 'products', 'inventory', 'eyecare', 'glasses-new', 'glasses', 'lens-orders', 'sales', 'customers', 'rechecks', 'glasses-profit', 'reports']);
+    expect(ids(viewer('optometrist'))).toEqual(['welcome', 'eyecare', 'glasses-new', 'glasses', 'lens-orders', 'sales', 'customers', 'rechecks']);
+    expect(ids(viewer('cashier'))).toEqual(['welcome', 'eyecare', 'glasses-new', 'glasses', 'lens-orders', 'sales', 'customers', 'rechecks']);
+    expect(ids(viewer('technician'))).toEqual(['welcome', 'eyecare', 'glasses', 'lens-orders', 'customers', 'rechecks']);
     expect(journeySegments({ id: 'x', title: '', summary: '', tourIds: ['khong-co', 'sales'] }, TOURS, viewer('cashier')).map((x) => x.id)).toEqual(['sales']);
   });
 
@@ -185,11 +192,16 @@ describe('Hành trình liền mạch qua nhiều màn', () => {
     expect(segmentForRoute(segs, '/inventory')).toBe(3);
     expect(segmentForRoute(segs, '/receipts')).toBe(3);
     expect(segmentForRoute(segs, '/eyecare')).toBe(4);
-    expect(segmentForRoute(segs, '/glasses')).toBe(5);
-    expect(segmentForRoute(segs, '/pos')).toBe(6);
+    expect(segmentForRoute(segs, '/glasses')).toBe(6);
+    expect(segmentForRoute(segs, '/pos')).toBe(8);
     expect(segmentForRoute(segs, '/lots')).toBe(-1);
     expect(segmentForRoute(segs, '/')).toBe(0);
-    expect(segmentForRoute(segs, '/customers')).toBe(-1);
+    expect(segmentForRoute(segs, '/customers')).toBe(9);
+    // /glasses/new là màn riêng (Lập đơn kính), /glasses/<mã> vẫn thuộc màn Đơn kính
+    expect(segmentForRoute(segs, '/glasses/new')).toBe(5);
+    expect(segmentForRoute(segs, '/glasses/abc')).toBe(6);
+    expect(segmentForRoute(segs, '/lens-orders')).toBe(7);
+    expect(segmentForRoute(segs, '/glasses-profit')).toBe(11);
     // đang ở /inventory: bỏ các bước của /receipts trong cùng màn
     const inv = tour('inventory');
     const steps = stepsForDevice(inv, true);
@@ -208,8 +220,8 @@ describe('Hành trình liền mạch qua nhiều màn', () => {
     const sales = tour('sales');
     const last = sales.steps.length - 1;
     expect(sales.steps[last]!.device).toBe('desktop');
-    expect(resumePosition(segs, r('sales', last), false, FULL_JOURNEY.id)).toEqual({ seg: 7, step: 0 });
-    expect(resumePosition(segs, r('sales', last), true, FULL_JOURNEY.id)).toEqual({ seg: 6, step: last });
+    expect(resumePosition(segs, r('sales', last), false, FULL_JOURNEY.id)).toEqual({ seg: 9, step: 0 });
+    expect(resumePosition(segs, r('sales', last), true, FULL_JOURNEY.id)).toEqual({ seg: 8, step: last });
     const cashier = journeySegments(FULL_JOURNEY, TOURS, viewer('cashier'));
     expect(resumePosition(cashier, r('products', 1), true, FULL_JOURNEY.id)).toBeNull();
     expect(resumePosition(segs, r('products', 1), true, 'khac')).toBeNull();

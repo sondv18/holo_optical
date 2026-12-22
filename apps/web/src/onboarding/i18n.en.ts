@@ -224,6 +224,64 @@ const en: Record<string, string> = {
   'In lại hóa đơn đã bán': 'Reprint a past receipt',
   'Bấm vào một đơn để xem chi tiết và in lại. Ở màn bán hàng, F10 in lại đơn vừa bán. Phiếu đơn kính in ở màn chi tiết đơn kính.':
     'Click a sale to view and reprint it. On the sales screen, F10 reprints the last receipt. Glasses order slips are printed from the order details.',
+  // Tour: Lập đơn kính, Đặt tròng, Lãi đơn kính, Khách hàng
+  'Khách hàng và công nợ': 'Customers and debts',
+  'Khách hàng': 'Customers',
+  'Tìm khách, xem sổ công nợ và lịch sử mua, thu nợ, thêm khách mới.':
+    'Find customers, view the debt ledger and purchase history, collect debts, add new customers.',
+  'Tìm khách': 'Find a customer',
+  'Gõ tên, số điện thoại hoặc mã khách (không cần dấu). Đánh dấu "Chỉ khách đang nợ" để xem ai còn nợ.':
+    'Type a name, phone number or customer code (accents optional). Tick "Only customers with debt" to see who still owes.',
+  'Danh sách khách': 'Customer list',
+  'Mỗi dòng có nhóm giá, hạn mức nợ và số đang nợ. Bấm một khách để xem chi tiết; hướng dẫn tự đi tiếp khi chi tiết mở ra.':
+    'Each row shows the price group, credit limit and current debt. Click a customer to see details; the guide moves on when they open.',
+  'Sổ công nợ và thu nợ': 'Debt ledger and collection',
+  'Số đang nợ, hạn mức, sổ công nợ từng lần phát sinh và lịch sử mua hàng. Khách trả nợ thì bấm "Thu nợ" và in phiếu thu.':
+    'Current debt, credit limit, every ledger entry and the purchase history. When the customer pays, click "Collect debt" and print the receipt.',
+  'Tên, số điện thoại, địa chỉ, nhóm giá; quản lý đặt được hạn mức nợ và nợ đầu kỳ. Khách đo mắt, cắt kính dùng chung danh sách này.':
+    'Name, phone, address, price group; managers can set a credit limit and opening debt. Eye-exam and glasses customers share this list.',
+  'Chọn khách và lần đo, thêm gọng, tròng từng mắt, dịch vụ; giảm giá, hẹn lấy, lưu báo giá.':
+    'Pick the customer and eye exam, add a frame, a lens per eye and services; discount, pickup time, save the quote.',
+  'Khách và kết quả đo': 'Customer and exam result',
+  'Tìm khách theo tên hoặc số điện thoại, rồi chọn lần đo còn hiệu lực để lấy độ cầu, độ loạn, trục, PD. Khách chưa đo thì ghi kết quả đo ở màn Hồ sơ khách & đo mắt trước.':
+    'Find the customer by name or phone, then pick a valid exam to use its sphere, cylinder, axis and PD. If the customer has no exam yet, record one on the Customers & eye tests screen first.',
+  'Gọng, tròng, dịch vụ': 'Frames, lenses, services',
+  'Thêm gọng, tròng cho từng mắt (phải / trái) và dịch vụ như cắt mài. Tròng không có sẵn trong kho thì chọn nhà cung cấp: khi chốt đơn phần mềm tự tạo phiếu đặt tròng.':
+    'Add a frame, a lens for each eye (right / left) and services such as edging. For lenses not in stock, choose a supplier: a lens order is created automatically when the order is confirmed.',
+  'Tiền và hẹn lấy': 'Amount and pickup',
+  'Giảm giá (ghi lý do), ngày giờ hẹn lấy kính và ghi chú. Tạm tính và tổng đơn cập nhật ngay.':
+    'Discount (with a reason), pickup date and time, and a note. Subtotal and order total update immediately.',
+  'Lưu báo giá': 'Save quote',
+  'Đơn lưu dưới dạng báo giá, chưa trừ kho. Khách đồng ý thì mở đơn và bấm "Chốt đơn, thu cọc".':
+    'The order is saved as a quote and does not touch stock yet. When the customer agrees, open the order and click "Confirm, take deposit".',
+  'Đặt tròng nhà cung cấp': 'Supplier lens orders',
+  'Đặt tròng NCC': 'Lens orders',
+  'Theo dõi phiếu đặt tròng theo đơn kính, nhận tròng và ghi giá vốn thực tế.':
+    'Track lens orders per glasses order, receive lenses and record the actual cost.',
+  'Phiếu đặt tròng': 'Lens orders',
+  'Mỗi tròng phải đặt riêng (độ đặc biệt, đa tròng...) có một phiếu, tự tạo khi chốt đơn kính hoặc khi làm lại, bảo hành. Lọc đang chờ, đã nhận, đã hủy.':
+    'Each lens that must be ordered (special powers, progressives...) has its own order, created automatically when a glasses order is confirmed or remade, or under warranty. Filter waiting, received, cancelled.',
+  'Danh sách tròng đang chờ': 'Lenses on order',
+  'Đơn kính, khách, thông số tròng, nhà cung cấp, ngày đặt. Bấm mã đơn để mở đơn kính tương ứng.':
+    'Glasses order, customer, lens power, supplier, order date. Click the order number to open the glasses order.',
+  'Nhận tròng': 'Receive lens',
+  'Tròng về thì bấm "Nhận tròng", nhập giá vốn thực tế và số phiếu giao của nhà cung cấp. Đơn kính chuyển sang chờ lắp.':
+    'When the lens arrives, click "Receive lens" and enter the actual cost and the supplier\'s delivery note number. The glasses order moves on to fitting.',
+  'Lãi từng đơn kính': 'Profit per glasses order',
+  'Lãi đơn kính': 'Glasses profit',
+  'Doanh thu, giá vốn gọng tròng và chi phí làm lại của từng đơn đã giao; xuất Excel.':
+    'Revenue, frame and lens cost and remake costs for each delivered order; Excel export.',
+  'Chọn khoảng ngày': 'Choose a date range',
+  'Tính theo ngày giao kính. Mặc định từ đầu tháng tới hôm nay.':
+    'Based on the delivery date. Defaults to the start of the month until today.',
+  'Tổng trong kỳ': 'Period totals',
+  'Số đơn đã giao và số lần làm lại, doanh thu, giá vốn + chi phí (gọng, tròng, làm lại, bảo hành) và lãi.':
+    'Orders delivered and remakes, revenue, cost + expenses (frames, lenses, remakes, warranty) and profit.',
+  'Lãi từng đơn': 'Profit per order',
+  'Đơn lãi âm hiện đỏ, thường do làm lại tròng. Bấm một đơn để mở chi tiết và xem tiến trình.':
+    'Orders with a loss show in red, usually because a lens was remade. Click an order to open its details and history.',
+  'Tải bảng lãi từng đơn về máy để đối chiếu hoặc gửi kế toán.':
+    'Download the profit table to check it or send it to your accountant.',
   // Hành trình
   'Hướng dẫn đầy đủ': 'Complete walkthrough',
   'Đi lần lượt qua các màn chính, từ cài đặt cửa hàng, nhập gọng, tròng tới đo mắt, lập đơn kính, giao kính và xem báo cáo.':

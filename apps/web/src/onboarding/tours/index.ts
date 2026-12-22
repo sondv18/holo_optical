@@ -449,7 +449,150 @@ const printing: TourDef = {
 };
 
 // Chưa có tour "Có gì mới": 0.1.0 là bản đầu tiên. Bản sau thêm TourDef với whatsNewVersion (xem docs/onboarding.md).
-export const TOURS: TourDef[] = [welcome, storeInfo, products, inventory, eyecare, glasses, sales, rechecks, lots, reports, printing];
+const glassesNew: TourDef = {
+  id: 'glasses-new',
+  title: 'Lập đơn kính',
+  screen: 'Lập đơn kính',
+  summary: 'Chọn khách và lần đo, thêm gọng, tròng từng mắt, dịch vụ; giảm giá, hẹn lấy, lưu báo giá.',
+  routes: ['/glasses/new'],
+  perms: ['glasses.create'],
+  steps: [
+    {
+      target: 'gf-customer',
+      route: '/glasses/new',
+      title: 'Khách và kết quả đo',
+      body: 'Tìm khách theo tên hoặc số điện thoại, rồi chọn lần đo còn hiệu lực để lấy độ cầu, độ loạn, trục, PD. Khách chưa đo thì ghi kết quả đo ở màn Hồ sơ khách & đo mắt trước.',
+      side: 'bottom',
+    },
+    {
+      target: 'gf-lines',
+      title: 'Gọng, tròng, dịch vụ',
+      body: 'Thêm gọng, tròng cho từng mắt (phải / trái) và dịch vụ như cắt mài. Tròng không có sẵn trong kho thì chọn nhà cung cấp: khi chốt đơn phần mềm tự tạo phiếu đặt tròng.',
+      side: 'top',
+    },
+    {
+      target: 'gf-money',
+      title: 'Tiền và hẹn lấy',
+      body: 'Giảm giá (ghi lý do), ngày giờ hẹn lấy kính và ghi chú. Tạm tính và tổng đơn cập nhật ngay.',
+      side: 'top',
+    },
+    {
+      target: 'gf-save',
+      title: 'Lưu báo giá',
+      body: 'Đơn lưu dưới dạng báo giá, chưa trừ kho. Khách đồng ý thì mở đơn và bấm "Chốt đơn, thu cọc".',
+      side: 'top',
+    },
+  ],
+};
+
+const lensOrders: TourDef = {
+  id: 'lens-orders',
+  title: 'Đặt tròng nhà cung cấp',
+  screen: 'Đặt tròng NCC',
+  summary: 'Theo dõi phiếu đặt tròng theo đơn kính, nhận tròng và ghi giá vốn thực tế.',
+  routes: ['/lens-orders'],
+  perms: ['exams.read'],
+  steps: [
+    {
+      target: 'lens-tabs',
+      route: '/lens-orders',
+      title: 'Phiếu đặt tròng',
+      body: 'Mỗi tròng phải đặt riêng (độ đặc biệt, đa tròng...) có một phiếu, tự tạo khi chốt đơn kính hoặc khi làm lại, bảo hành. Lọc đang chờ, đã nhận, đã hủy.',
+      side: 'bottom',
+    },
+    {
+      target: 'lens-list',
+      title: 'Danh sách tròng đang chờ',
+      body: 'Đơn kính, khách, thông số tròng, nhà cung cấp, ngày đặt. Bấm mã đơn để mở đơn kính tương ứng.',
+      side: 'top',
+    },
+    {
+      target: 'lens-receive',
+      optional: true,
+      title: 'Nhận tròng',
+      body: 'Tròng về thì bấm "Nhận tròng", nhập giá vốn thực tế và số phiếu giao của nhà cung cấp. Đơn kính chuyển sang chờ lắp.',
+      side: 'left',
+    },
+  ],
+};
+
+const glassesProfit: TourDef = {
+  id: 'glasses-profit',
+  title: 'Lãi từng đơn kính',
+  screen: 'Lãi đơn kính',
+  summary: 'Doanh thu, giá vốn gọng tròng và chi phí làm lại của từng đơn đã giao; xuất Excel.',
+  routes: ['/glasses-profit'],
+  perms: ['reports.view'],
+  steps: [
+    {
+      target: 'profit-range',
+      route: '/glasses-profit',
+      title: 'Chọn khoảng ngày',
+      body: 'Tính theo ngày giao kính. Mặc định từ đầu tháng tới hôm nay.',
+      side: 'bottom',
+    },
+    {
+      target: 'profit-stats',
+      optional: true,
+      title: 'Tổng trong kỳ',
+      body: 'Số đơn đã giao và số lần làm lại, doanh thu, giá vốn + chi phí (gọng, tròng, làm lại, bảo hành) và lãi.',
+      side: 'bottom',
+    },
+    {
+      target: 'profit-list',
+      title: 'Lãi từng đơn',
+      body: 'Đơn lãi âm hiện đỏ, thường do làm lại tròng. Bấm một đơn để mở chi tiết và xem tiến trình.',
+      side: 'top',
+    },
+    {
+      target: 'profit-export',
+      title: 'Xuất Excel',
+      body: 'Tải bảng lãi từng đơn về máy để đối chiếu hoặc gửi kế toán.',
+      side: 'left',
+    },
+  ],
+};
+
+const customers: TourDef = {
+  id: 'customers',
+  title: 'Khách hàng và công nợ',
+  screen: 'Khách hàng',
+  summary: 'Tìm khách, xem sổ công nợ và lịch sử mua, thu nợ, thêm khách mới.',
+  routes: ['/customers'],
+  perms: ['customers.read'],
+  steps: [
+    {
+      target: 'customers-filter',
+      route: '/customers',
+      title: 'Tìm khách',
+      body: 'Gõ tên, số điện thoại hoặc mã khách (không cần dấu). Đánh dấu "Chỉ khách đang nợ" để xem ai còn nợ.',
+      side: 'bottom',
+    },
+    {
+      target: 'customers-add',
+      optional: true,
+      title: 'Thêm khách',
+      body: 'Tên, số điện thoại, địa chỉ, nhóm giá; quản lý đặt được hạn mức nợ và nợ đầu kỳ. Khách đo mắt, cắt kính dùng chung danh sách này.',
+      side: 'bottom',
+    },
+    {
+      target: 'customers-list',
+      title: 'Danh sách khách',
+      body: 'Mỗi dòng có nhóm giá, hạn mức nợ và số đang nợ. Bấm một khách để xem chi tiết; hướng dẫn tự đi tiếp khi chi tiết mở ra.',
+      side: 'top',
+      advanceWhen: { appear: 'customer-detail' },
+    },
+    {
+      target: 'customer-detail',
+      optional: true,
+      title: 'Sổ công nợ và thu nợ',
+      body: 'Số đang nợ, hạn mức, sổ công nợ từng lần phát sinh và lịch sử mua hàng. Khách trả nợ thì bấm "Thu nợ" và in phiếu thu.',
+      side: 'bottom',
+    },
+  ],
+};
+
+export const TOURS: TourDef[] = [welcome, storeInfo, products, inventory, eyecare, glassesNew, glasses, lensOrders, sales, customers, rechecks, glassesProfit, lots, reports, printing];
 
 /**
  * Hành trình đầy đủ theo thứ tự nghiệp vụ cửa hàng kính: cài đặt → gọng, tròng & hàng hóa → nhập hàng → hồ sơ khách
@@ -460,7 +603,7 @@ export const FULL_JOURNEY: JourneyDef = {
   id: 'journey-full',
   title: 'Hướng dẫn đầy đủ',
   summary: 'Đi lần lượt qua các màn chính, từ cài đặt cửa hàng, nhập gọng, tròng tới đo mắt, lập đơn kính, giao kính và xem báo cáo.',
-  tourIds: ['welcome', 'store-info', 'products', 'inventory', 'eyecare', 'glasses', 'sales', 'rechecks', 'reports'],
+  tourIds: ['welcome', 'store-info', 'products', 'inventory', 'eyecare', 'glasses-new', 'glasses', 'lens-orders', 'sales', 'customers', 'rechecks', 'glasses-profit', 'reports'],
   autoStartRoles: ['admin'],
 };
 export const JOURNEYS: JourneyDef[] = [FULL_JOURNEY];

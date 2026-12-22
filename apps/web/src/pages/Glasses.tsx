@@ -248,7 +248,7 @@ export function GlassesForm() {
   return (
     <div className="space-y-4">
       <PageHeader title={id ? t('Sửa báo giá đơn kính') : t('Lập đơn kính')} />
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div data-tour="gf-customer" className="grid gap-4 lg:grid-cols-2">
         <Card title={t('Khách hàng')}>
           {customerId && cust.data ? (
             <div className="flex items-center justify-between">
@@ -305,6 +305,7 @@ export function GlassesForm() {
         </Card>
       </div>
 
+      <div data-tour="gf-lines">
       <Card
         title={t('Gọng, tròng, dịch vụ')}
         actions={
@@ -327,7 +328,9 @@ export function GlassesForm() {
           ))}
         </div>
       </Card>
+      </div>
 
+      <div data-tour="gf-money">
       <Card title={t('Tiền và hẹn lấy')}>
         <div className="grid gap-3 md:grid-cols-4">
           <Field label={t('Giảm giá (đ)')}>
@@ -360,11 +363,12 @@ export function GlassesForm() {
           <Button variant="ghost" onClick={() => nav(-1)}>
             {t('Hủy')}
           </Button>
-          <Button onClick={() => void save()} loading={busy} disabled={!customerId || !lines.length}>
+          <Button data-tour="gf-save" onClick={() => void save()} loading={busy} disabled={!customerId || !lines.length}>
             {t('Lưu báo giá')}
           </Button>
         </div>
       </Card>
+      </div>
     </div>
   );
 }
@@ -910,7 +914,7 @@ export function LensOrders() {
   return (
     <div>
       <PageHeader title={t('Đặt tròng nhà cung cấp')} />
-      <div className="mb-3">
+      <div data-tour="lens-tabs" className="mb-3">
         <Tabs
           value={status}
           onChange={setStatus}
@@ -922,6 +926,7 @@ export function LensOrders() {
           ]}
         />
       </div>
+      <div data-tour="lens-list">
       <Table
         rows={list.data ?? []}
         rowKey={(r: any) => r.id}
@@ -958,6 +963,7 @@ export function LensOrders() {
             render: (r: any) =>
               r.status === 'ordered' && can('supplier_orders.manage') ? (
                 <Button
+                  data-tour="lens-receive"
                   size="sm"
                   onClick={() => {
                     setRecv(r);
@@ -972,6 +978,7 @@ export function LensOrders() {
           },
         ]}
       />
+      </div>
       {recv && (
         <Modal
           open
@@ -1083,12 +1090,12 @@ export function GlassesProfit() {
       <PageHeader
         title={t('Lãi từng đơn kính')}
         actions={
-          <Button variant="outline" onClick={() => void download(`/reports/glasses-profit?${qs}&format=xlsx`, 'lai-don-kinh.xlsx')}>
+          <Button data-tour="profit-export" variant="outline" onClick={() => void download(`/reports/glasses-profit?${qs}&format=xlsx`, 'lai-don-kinh.xlsx')}>
             <Download size={16} /> {t('Xuất Excel')}
           </Button>
         }
       />
-      <div className="mb-3 flex flex-wrap items-end gap-2">
+      <div data-tour="profit-range" className="mb-3 flex flex-wrap items-end gap-2">
         <Field label={t('Từ ngày')}>
           <Input type="date" value={from} onChange={(e) => setFrom(e.target.value)} />
         </Field>
@@ -1097,13 +1104,14 @@ export function GlassesProfit() {
         </Field>
       </div>
       {totals && (
-        <div className="mb-3 grid gap-3 sm:grid-cols-4">
+        <div data-tour="profit-stats" className="mb-3 grid gap-3 sm:grid-cols-4">
           <Stat label={t('Đơn đã giao')} value={totals.orders} sub={t('{n} lần làm lại', { n: totals.remakes })} />
           <Stat label={t('Doanh thu')} value={money(totals.revenueMinor)} />
           <Stat label={t('Giá vốn + chi phí')} value={money(totals.costMinor)} />
           <Stat label={t('Lãi')} value={money(totals.profitMinor)} tone={totals.profitMinor < 0 ? 'red' : 'green'} />
         </div>
       )}
+      <div data-tour="profit-list">
       <Table
         rows={rows}
         rowKey={(x: any) => x.id}
@@ -1118,6 +1126,7 @@ export function GlassesProfit() {
           { key: 'p', header: t('Lãi'), align: 'right', render: (x: any) => <b className={x.profitMinor < 0 ? 'text-red-600' : ''}>{money(x.profitMinor)}</b> },
         ]}
       />
+      </div>
     </div>
   );
 }
