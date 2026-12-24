@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Ngôn ngữ giao diện: lưu trên máy (localStorage), mặc định tiếng Việt. Bản dịch có sẵn trong @optical/shared.
 import { translate, translateMessage, type Lang } from '@optical/shared';
+export { viDates } from '@optical/shared';
 import { useApp } from './store.ts';
 
 const KEY = 'op.lang';
