@@ -1,6 +1,6 @@
 {
   "name": "optical-holoai",
-  "version": "0.1.8",
+  "version": "0.1.9",
   "private": true,
   "type": "module",
   "description": "HOLO Optical - phần mềm quản lý cửa hàng kính mắt (đo mắt, đơn kính, gia công, kho gọng / tròng): chạy trên 1 máy Windows hoặc trên máy chủ (VPS)",

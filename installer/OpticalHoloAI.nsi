@@ -1,6 +1,6 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
 ; Bộ cài HOLO Optical - cài theo người dùng (không cần quyền Administrator)
-; Build: makensis /DVERSION=0.1.8 /DSRCDIR=..\release\OpticalHoloAI /DOUTFILE=..\release\OpticalHoloAI-0.1.8-Setup.exe OpticalHoloAI.nsi
+; Build: makensis /DVERSION=0.1.9 /DSRCDIR=..\release\OpticalHoloAI /DOUTFILE=..\release\OpticalHoloAI-0.1.9-Setup.exe OpticalHoloAI.nsi
 Unicode true
 ManifestDPIAware true
 RequestExecutionLevel user
